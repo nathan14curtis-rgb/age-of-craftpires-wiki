@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Age of Craftpires Wiki</title>
+<meta name="description" content="Everything you need to rule villages, raise armies and build an empire in Age of Craftpires (the Imperium mod) for Minecraft 26.3.">
+<style>
+:root {
+  --bg: #f6f3ec; --panel: #fffdf8; --ink: #2a2620; --muted: #6b6457; --line: #e2dccf;
+  --accent: #9b2c2c; --accent-soft: #f3e3e0; --gold: #a87b12; --code: #efe9dd; --good: #2f6b3a;
+  --shadow: 0 1px 2px rgba(40,30,10,.06), 0 4px 16px rgba(40,30,10,.05);
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #17150f; --panel: #201d16; --ink: #ece6d8; --muted: #a59d8c; --line: #363126;
+    --accent: #e0706a; --accent-soft: #3a2421; --gold: #e2b54a; --code: #2a261d; --good: #7fc28b;
+    --shadow: none;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #17150f; --panel: #201d16; --ink: #ece6d8; --muted: #a59d8c; --line: #363126;
+  --accent: #e0706a; --accent-soft: #3a2421; --gold: #e2b54a; --code: #2a261d; --good: #7fc28b;
+  --shadow: none;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 16px; }
+body { margin: 0; background: var(--bg); color: var(--ink); font: 16px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+a { color: var(--accent); }
+.layout { display: grid; grid-template-columns: 260px minmax(0, 1fr); max-width: 1200px; margin: 0 auto; }
+nav.side { position: sticky; top: 0; height: 100vh; overflow-y: auto; padding: 28px 18px 40px 24px; border-right: 1px solid var(--line); }
+nav.side .brand { font-weight: 800; font-size: 1.15rem; letter-spacing: .01em; margin-bottom: 2px; }
+nav.side .sub { color: var(--muted); font-size: .85rem; margin-bottom: 18px; }
+nav.side ol { list-style: none; padding: 0; margin: 0; counter-reset: s; }
+nav.side li a { display: block; padding: 5px 10px; border-radius: 6px; color: var(--ink); text-decoration: none; font-size: .93rem; }
+nav.side li a:hover { background: var(--accent-soft); color: var(--accent); }
+main { padding: 32px 40px 80px; min-width: 0; }
+header.hero { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 28px 30px; box-shadow: var(--shadow); margin-bottom: 28px; }
+header.hero h1 { margin: 0 0 6px; font-size: 2rem; line-height: 1.2; }
+header.hero p { margin: 6px 0; color: var(--muted); }
+.pills { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.pill { background: var(--accent-soft); color: var(--accent); border-radius: 999px; padding: 3px 12px; font-size: .82rem; font-weight: 600; }
+section { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 24px 30px 18px; margin-bottom: 22px; box-shadow: var(--shadow); }
+section > h2 { margin: 0 0 12px; font-size: 1.45rem; padding-bottom: 8px; border-bottom: 2px solid var(--accent-soft); }
+h3 { margin: 22px 0 6px; font-size: 1.1rem; }
+p, li { max-width: 72ch; }
+ul, ol { padding-left: 1.3em; }
+li { margin: 3px 0; }
+code, kbd { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; font-size: .88em; }
+code { background: var(--code); padding: 1px 6px; border-radius: 4px; }
+kbd { background: var(--code); border: 1px solid var(--line); border-bottom-width: 2px; border-radius: 5px; padding: 0 6px; white-space: nowrap; }
+.table-wrap { overflow-x: auto; margin: 10px 0 14px; }
+table { border-collapse: collapse; width: 100%; font-size: .93rem; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th { background: var(--code); font-weight: 700; white-space: nowrap; }
+tr:last-child td { border-bottom: none; }
+.tip { border-left: 4px solid var(--gold); background: color-mix(in srgb, var(--gold) 10%, transparent); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+.warn { border-left: 4px solid var(--accent); background: var(--accent-soft); padding: 10px 14px; border-radius: 0 8px 8px 0; margin: 12px 0; }
+.recipes { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 16px; margin-top: 10px; }
+.recipe { border: 1px solid var(--line); border-radius: 10px; padding: 12px; background: var(--bg); }
+.recipe h4 { margin: 0 0 8px; font-size: 1rem; }
+.grid { display: grid; grid-template-columns: repeat(3, 52px); gap: 4px; margin-bottom: 8px; }
+.cell { height: 52px; border-radius: 6px; background: var(--code); border: 1px solid var(--line); display: flex; align-items: center; justify-content: center; text-align: center; font-size: .66rem; line-height: 1.1; padding: 2px; color: var(--ink); }
+.cell.empty { background: transparent; border-style: dashed; }
+.recipe .out { font-size: .88rem; color: var(--muted); }
+.steps { counter-reset: step; list-style: none; padding: 0; }
+.steps li { counter-increment: step; position: relative; padding-left: 40px; margin: 10px 0; }
+.steps li::before { content: counter(step); position: absolute; left: 0; top: 0; width: 28px; height: 28px; border-radius: 50%; background: var(--accent); color: var(--panel); font-weight: 700; display: flex; align-items: center; justify-content: center; font-size: .9rem; }
+.theme { position: fixed; right: 16px; bottom: 16px; background: var(--panel); border: 1px solid var(--line); color: var(--ink); border-radius: 999px; padding: 8px 14px; cursor: pointer; font: inherit; font-size: .85rem; box-shadow: var(--shadow); }
+footer { color: var(--muted); font-size: .85rem; text-align: center; padding: 10px 0 0; }
+@media (max-width: 860px) {
+  .layout { display: block; }
+  nav.side { position: static; height: auto; border-right: none; border-bottom: 1px solid var(--line); padding: 18px 16px; }
+  nav.side ol { columns: 2; column-gap: 12px; }
+  main { padding: 18px 16px 70px; }
+  section, header.hero { padding: 18px 16px 12px; }
+  header.hero h1 { font-size: 1.6rem; }
+}
+</style>
+</head>
+<body>
+<div class="layout">
+<nav class="side" aria-label="Contents">
+  <div class="brand">Age of Craftpires</div>
+  <div class="sub">The Imperium mod · player wiki</div>
+  <ol>
+    <li><a href="#start">Getting started</a></li>
+    <li><a href="#respect">Respect &amp; becoming ruler</a></li>
+    <li><a href="#village">Running a village</a></li>
+    <li><a href="#villagers">Villagers &amp; jobs</a></li>
+    <li><a href="#zones">Zones &amp; the Map Table</a></li>
+    <li><a href="#mining">Mines &amp; strip mining</a></li>
+    <li><a href="#staff">The Command Staff</a></li>
+    <li><a href="#military">Guards &amp; armies</a></li>
+    <li><a href="#territory">Territory &amp; claims</a></li>
+    <li><a href="#war">Diplomacy &amp; war</a></li>
+    <li><a href="#economy">Coins, trade &amp; couriers</a></li>
+    <li><a href="#unrest">Rebellion &amp; unrest</a></li>
+    <li><a href="#emperor">Emperor &amp; the Crown</a></li>
+    <li><a href="#recipes">Recipes</a></li>
+    <li><a href="#controls">Controls</a></li>
+    <li><a href="#commands">Commands</a></li>
+    <li><a href="#config">Server settings</a></li>
+    <li><a href="#tips">Tips for doing well</a></li>
+  </ol>
+</nav>
+
+<main>
+<header class="hero">
+  <h1>Age of Craftpires</h1>
+  <p>An empire layer on top of vanilla Minecraft, made for a small server of friends. Earn a village's respect, become its ruler, put its villagers to real work, claim land, raise armies, trade, and go to war with fair warning.</p>
+  <p>In game the mod is called <strong>Imperium</strong>.</p>
+  <div class="pills"><span class="pill">Minecraft 26.3</span><span class="pill">NeoForge 26.3.0.115+</span><span class="pill">Java 25</span><span class="pill">Server + every client</span><span class="pill">Beta</span></div>
+</header>
+
+<section id="start">
+  <h2>Getting started</h2>
+  <h3>Install</h3>
+  <ul>
+    <li>Install the mod on the server <strong>and</strong> on every player's game. It does nothing if only one side has it.</li>
+    <li>Minecraft 26.3 with NeoForge 26.3.0.115 or newer, on Java 25.</li>
+    <li>On CurseForge it is a <strong>Beta</strong> file: in the CurseForge app, turn on the Beta filter to see it, or download it from the project page.</li>
+    <li>Back up your worlds. The mod is still being built and play-tested.</li>
+  </ul>
+  <h3>Your first hour</h3>
+  <ol class="steps">
+    <li><strong>Find a village.</strong> Its villagers become empire villagers and the village gets a name and a <em>church</em>: vanilla's bell-tower church, with a <strong>Storehouse</strong> on the ground floor and a <strong>Map Table</strong> up in the tower.</li>
+    <li><strong>Earn its respect.</strong> Trade with the villagers, give gifts at the Storehouse, kill monsters nearby, and above all defend it from a pillager patrol or raid. See <a href="#respect">Respect</a>.</li>
+    <li><strong>Hold a banner and accept.</strong> At 100 respect the village asks you to rule it. Hold the banner you want as your empire's flag when you accept: that becomes your empire's banner (you can change it later).</li>
+    <li><strong>Put people to work.</strong> Right-click villagers to open their card and give them jobs. Draw farm, woodlot and mine zones on the Map Table. See <a href="#villagers">Villagers</a> and <a href="#zones">Zones</a>.</li>
+    <li><strong>Keep them fed and housed.</strong> Two hungry days or a quarter of them without beds and they start to turn on you. See <a href="#unrest">Unrest</a>.</li>
+    <li><strong>Make a Command Staff</strong> (two sticks and a gold ingot) and start directing work and soldiers.</li>
+  </ol>
+</section>
+
+<section id="respect">
+  <h2>Respect &amp; becoming ruler</h2>
+  <p>Every village keeps its own opinion of every player, from 0 to 100. It changes prices, who guards treat as a threat, and whether the village will follow you.</p>
+  <h3>Earning respect</h3>
+  <div class="table-wrap"><table>
+    <tr><th>What you do</th><th>Respect</th><th>Daily limit</th></tr>
+    <tr><td>Trade with a villager</td><td>+1</td><td>10 a day</td></tr>
+    <tr><td>Give a gift (the Storehouse ledger's <em>Give</em> button)</td><td>+1</td><td>5 a day</td></tr>
+    <tr><td>Kill a hostile mob near the village</td><td>+1</td><td>5 a day</td></tr>
+    <tr><td>Save a villager</td><td>+5</td><td>none</td></tr>
+    <tr><td>Defeat a pillager patrol</td><td>+10</td><td>none</td></tr>
+    <tr><td>Defend the village from a raid</td><td>+25</td><td>none</td></tr>
+    <tr><td>Hit a villager</td><td>−10</td><td>none</td></tr>
+  </table></div>
+  <ul>
+    <li>Respect stops at <strong>75</strong> until you have defended the village from a patrol or a raid. Prove yourself in a fight to go further.</li>
+    <li>Above 50, respect fades by 1 a day while you stay away (never below 50).</li>
+    <li>Your empire's reputation (0.5 to 1.5) multiplies what you earn. Until you are Emperor, every villager of yours who dies, however it happens, costs your empire 0.02 reputation.</li>
+  </ul>
+  <h3>Respect tiers</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Tier</th><th>Respect</th><th>Prices with this village</th></tr>
+    <tr><td>Wary</td><td>0–24</td><td>a quarter more</td></tr>
+    <tr><td>Friendly</td><td>25–49</td><td>list price</td></tr>
+    <tr><td>Trusted</td><td>50–74</td><td>a tenth off</td></tr>
+    <tr><td>Honored</td><td>75–99</td><td>a fifth off</td></tr>
+    <tr><td>Ruler offer</td><td>100</td><td>the village asks you to rule (and your own villages give you the Honored price)</td></tr>
+    <tr><td>Hostile</td><td>any</td><td>you hurt it, stole from it, or it threw you out: its guards attack you</td></tr>
+  </table></div>
+  <h3>Becoming ruler</h3>
+  <ul>
+    <li>At 100 the village's leader offers you the rule. Accept on screen or with <code>/imperium accept &lt;town&gt;</code>.</li>
+    <li>Your first village founds your empire. The banner in your hand at that moment becomes its banner; with none you get plain white.</li>
+    <li>A Banner Pole goes up on the church's ground floor and claims all of the village's land for you.</li>
+    <li>Friends can join your empire as co-rulers (<a href="#war">Diplomacy</a>).</li>
+  </ul>
+</section>
+
+<section id="village">
+  <h2>Running a village</h2>
+  <h3>The church</h3>
+  <p>Every village has a bell-tower church. If the village generated one it is used; otherwise one is built on flat open ground near the centre. Snowy and taiga villages get their own style; plains, desert and savanna villages get the plains church.</p>
+  <ul>
+    <li><strong>Ground floor:</strong> the Storehouse and the Banner Pole.</li>
+    <li><strong>Tower:</strong> the Map Table.</li>
+    <li>For a village founded before churches existed, stand in it and run <code>/imperium church</code>: it builds one nearby and moves the Storehouse and Banner Pole in.</li>
+  </ul>
+  <h3>The Storehouse (village ledger)</h3>
+  <p>Right-click the Storehouse to open the ledger:</p>
+  <ul>
+    <li><strong>Stock:</strong> everything the village holds across its chests. The <strong>Give</strong> button hands over what you hold, as a gift (respect) or a deposit.</li>
+    <li><strong>Chests:</strong> every linked chest, how full it is and what is in it. Your private chests are listed too, marked <em>Private (yours)</em>.</li>
+    <li><strong>Couriers:</strong> order chest-to-chest moves and trade missions (<a href="#economy">Couriers</a>).</li>
+  </ul>
+  <h3>Chests</h3>
+  <ul>
+    <li>Every chest and barrel inside the village's area is <strong>linked</strong> automatically (up to 64). Villagers deposit what they gather into linked chests, take seeds, saplings, building materials and gold from them, and couriers move goods between them.</li>
+    <li><strong>Private chests:</strong> sneak and right-click a chest or barrel with the Command Staff to keep it for yourself. Villagers and couriers leave it alone and it does not count as village stock. Do it again to give it back to the village.</li>
+    <li>Chests inside a storage zone are named after the zone, so you can tell them apart in the ledger.</li>
+    <li>Other players cannot break your chests on your land, but they can open them. Every opening goes in your Audit trail, and anyone who opens a chest where one of your villagers can see them makes their empire your enemy.</li>
+  </ul>
+  <h3>Food and beds</h3>
+  <ul>
+    <li>Each grown villager eats 4 food points a day, a child 2. Villagers eat prepared food first (bread, baked potatoes, cooked meat and fish), then raw crops; never seeds.</li>
+    <li>A village with food to spare for three days and a free bed has a child every Minecraft day, up to 60 villagers. Children grow up in a day.</li>
+    <li><strong>Varied food grows villages faster.</strong> Every different food the storehouse holds enough of to feed the whole village <em>on its own</em> for three days adds a child a day, up to three a day. Bread and wheat count as one food (so do baked and raw potatoes, golden and plain carrots, and cooked and raw meat of one animal); potatoes, carrots, beef, pork, mutton, chicken, cod, salmon, pumpkin pie, apples, melon, berries and beetroot are each their own.
+      <ul>
+        <li>One food: 6 villagers become 40 in about 34 days, roughly 11 hours of play.</li>
+        <li>Two foods: about 18 days, roughly 6 hours.</li>
+        <li>Three foods: about 12 days, roughly 4 hours.</li>
+      </ul>
+      Example: at 20 villagers, 60 bread, 60 baked potatoes and 60 cooked beef give the fastest growth.</li>
+    <li>Growth runs on game time: sleeping through the night does not speed it up. The village must be loaded; it keeps living only 3 days after you leave.</li>
+    <li>Two days of hunger, or a quarter of the village homeless, starts unrest (<a href="#unrest">Rebellion</a>).</li>
+  </ul>
+</section>
+
+<section id="villagers">
+  <h2>Villagers &amp; jobs</h2>
+  <p>Right-click a villager to open its card:</p>
+  <ul>
+    <li><strong>Trade:</strong> vanilla trading, at your respect tier's prices.</li>
+    <li><strong>Status:</strong> its zone, food, beds, its orders, and (for lumberjacks) wood cut today.</li>
+    <li><strong>Commands:</strong> give it a job, a soldier's role, and an order (work, follow, stay). The <em>Service</em> buttons recruit it as a soldier or make it a courier.</li>
+    <li><strong>Pockets:</strong> what it carries. Miners and couriers carry 24 stacks, everyone else 8.</li>
+  </ul>
+  <h3>Jobs</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Job</th><th>What it does</th></tr>
+    <tr><td>Farmer</td><td>Harvests and replants crops. In a farm zone it tills the grass and dirt that water keeps wet (Minecraft's rule: up to 4 blocks away in a square, level with the water or one block below it) and sows the zone's crop. It starts beside the water, then works in rows, finishing each row before the next, so the field fills in as a square. It pulls up grass and flowers in the way and keeps what they drop. Villagers never trample farmland. Takes seeds from the village chests when it has none.</td></tr>
+    <tr><td>Lumberjack</td><td>Fells whole trees and replants. Brings in a daily share of 32 logs (novice) to 64 (master), resting between trees. In a woodlot it plants the woodlot's tree on a grid.</td></tr>
+    <tr><td>Miner</td><td>Digs shafts and galleries, builds stairs, plugs water and lava, follows ore veins it meets (<a href="#mining">Mines</a>).</td></tr>
+    <tr><td>Guard</td><td>Fights monsters and enemies; can be a swordsman, archer or engineer (<a href="#military">Guards</a>).</td></tr>
+    <tr><td>Courier</td><td>Moves goods between your storage zones and rides out on trade missions (<a href="#economy">Couriers</a>).</td></tr>
+  </table></div>
+  <p>Villagers level up as they work. Their tool shows their level (stone, copper, iron, diamond), and higher levels work faster and bring in more.</p>
+  <h3>The other professions</h3>
+  <p>Villagers with vanilla professions keep trading and also work for the village each day. Most turn the village's goods into better ones and make nothing without the materials:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Profession</th><th>Daily work (level 1)</th></tr>
+    <tr><td>Mason</td><td>8 cobblestone → 8 stone bricks</td></tr>
+    <tr><td>Fletcher</td><td>8 gravel → 2 flint; 2 × (flint + stick + feather) → 8 arrows</td></tr>
+    <tr><td>Librarian</td><td>3 sugar cane → 3 paper; 3 paper + 1 leather → 1 book</td></tr>
+    <tr><td>Butcher</td><td>1 beef, and cooks up to 4 beef and 4 porkchops</td></tr>
+    <tr><td>Fisherman</td><td>3 cod</td></tr>
+    <tr><td>Shepherd</td><td>2 white wool</td></tr>
+    <tr><td>Leatherworker</td><td>1 leather</td></tr>
+    <tr><td>Cleric</td><td>1 redstone, and a lapis every second day</td></tr>
+    <tr><td>Toolsmith, armorer, weaponsmith</td><td>Mint coins from the chests' gold: up to 4 ingots each, 4 coins an ingot (in villages you rule)</td></tr>
+    <tr><td>Cartographer</td><td>Works as a courier</td></tr>
+  </table></div>
+</section>
+
+<section id="zones">
+  <h2>Zones &amp; the Map Table</h2>
+  <p>The Map Table shows everything you and your empire have explored, with claims, villages, players, caravans and couriers on it. Scroll to zoom, drag to pan. Its tabs:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Tab</th><th>What it is for</th></tr>
+    <tr><td>Map</td><td>The map, and the tools to draw zones (Farm, Woodlot, Mine, Storage, Patrol) and toggle claim outlines. Click a village, zone or piece of ground for details.</td></tr>
+    <tr><td>Work</td><td>Every zone and how many workers it has and wants; idle villagers by job.</td></tr>
+    <tr><td>Empire</td><td>Your villages, villagers, treasury, claims, upkeep and reputation, and the Gates button (high or low security for your Smart Gates).</td></tr>
+    <tr><td>Diplomacy</td><td>Other empires and your relations with them: alliance, co-ruler, enemy, war.</td></tr>
+    <tr><td>Audit</td><td>Who opened, broke or placed what on your land.</td></tr>
+    <tr><td>Away report</td><td>What happened while you were offline.</td></tr>
+  </table></div>
+  <h3>Zone types</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Zone</th><th>Worked by</th><th>Choice button</th><th>Notes</th></tr>
+    <tr><td>Farm</td><td>Farmers</td><td>Crop: wheat, carrots, potatoes, beetroot, or anything</td><td>Only ground inside farm zones is tilled on its own. Put water in it.</td></tr>
+    <tr><td>Woodlot</td><td>Lumberjacks</td><td>Trees: oak, spruce, birch, jungle, acacia, dark oak, cherry, or anything</td><td>Planted in loose rows (a little off the grid, so it looks natural), felled when grown, replanted.</td></tr>
+    <tr><td>Mine</td><td>Miners</td><td>After: cobblestone, deepslate, coal, iron, gold, redstone, diamonds, or anything</td><td>See <a href="#mining">Mines</a>.</td></tr>
+    <tr><td>Storage</td><td>Couriers</td><td>none</td><td>Its chests are named after it; couriers move goods between storage zones.</td></tr>
+    <tr><td>Patrol</td><td>Guards</td><td>none</td><td>A route the guards walk.</td></tr>
+  </table></div>
+  <ul>
+    <li>Use <strong>−</strong> and <strong>+</strong> on a zone to set how many workers it wants; villagers of that job are assigned automatically.</li>
+    <li>Click the zone's choice button to cycle its crop, tree or ore.</li>
+    <li>Zones must sit on land your empire claims (or inside a village you do not rule yet).</li>
+    <li>You can also draw zones in the world with the Command Staff's <em>Zones</em> mode: click two corners.</li>
+  </ul>
+</section>
+
+<section id="mining">
+  <h2>Mines &amp; strip mining</h2>
+  <h3>Shafts and stairs</h3>
+  <ul>
+    <li>A shaft is a 3×3 hole around a central pillar. Its stair winds down the ring half a block per step (top slab, bottom slab, top slab...), so you can run up and down without jumping.</li>
+    <li>Miners build steps from oak slabs, then stone slabs, then anything solid, crafting them from what is in the chests. They plug water and lava, light the shaft with torches, and stop at bedrock.</li>
+    <li>Galleries (3×3) and strip-mining tunnels (1×2) bridge gaps with planks (or cobblestone) and fence off open cave sides two blocks high with fences (or cobblestone walls), so nothing walks in from a cave and nobody falls out.</li>
+    <li>When a miner breaks ore he follows the whole vein (up to 32 blocks within 6 of him), leaving ore that touches water or lava.</li>
+  </ul>
+  <h3>Mines after a resource</h3>
+  <p>Pick what a mine is after with its choice button. Its shafts are sunk to where that ore is richest:</p>
+  <div class="table-wrap"><table>
+    <tr><th>After</th><th>Galleries at</th></tr>
+    <tr><td>Cobblestone</td><td>12 blocks under the ground</td></tr>
+    <tr><td>Deepslate</td><td>Y −8</td></tr>
+    <tr><td>Coal</td><td>Y 45</td></tr>
+    <tr><td>Iron</td><td>Y 15</td></tr>
+    <tr><td>Gold</td><td>Y −16</td></tr>
+    <tr><td>Redstone</td><td>Y −58</td></tr>
+    <tr><td>Diamonds</td><td>Y −58</td></tr>
+  </table></div>
+  <ol class="steps">
+    <li>The mine gets one shaft per 35×35 area, sunk to just below the target height.</li>
+    <li>The shaft opens its four galleries, one each way, in its last four layers, 16 blocks out.</li>
+    <li>As each gallery finishes, the miners strip-mine the quarter beside it: one-wide, two-high tunnels every third block, out to 16 from the shaft.</li>
+    <li>With two blocks of rock between tunnels, every block of the 35×35 square is exposed, and the miners take every vein they find.</li>
+  </ol>
+  <p>A mine set to <em>anything</em> works the classic way: shafts 45 layers deep with galleries every 15 layers.</p>
+</section>
+
+<section id="staff">
+  <h2>The Command Staff</h2>
+  <p>Crafted from two sticks and a gold ingot. <strong>Sneak + mouse wheel</strong> turns its mode forward or back (the wheel alone still moves your hotbar); <strong>sneak + right-click</strong> (not on a chest) also cycles it.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Mode</th><th>Right-click does</th></tr>
+    <tr><td>Fell</td><td>Marks a tree for a lumberjack to fell.</td></tr>
+    <tr><td>Mine</td><td>Marks a shaft (click the ground) or a gallery (click a wall).</td></tr>
+    <tr><td>Zones</td><td>Click two corners to draw a zone, then name it in the editor.</td></tr>
+    <tr><td>Troops</td><td>Commands soldiers and golems: click one to select (sneak: all within 16), ground to move there, a foe to attack, the air to have them follow (golems stay on your land). A golem serving nobody on your land joins at a click.</td></tr>
+    <tr><td>Clear</td><td>Removes work orders at the spot.</td></tr>
+    <tr><td>Patrol route</td><td>Lays out a patrol route point by point.</td></tr>
+  </table></div>
+  <ul>
+    <li><strong>Sneak + right-click a chest or barrel</strong> in your village: make it private, or give it back.</li>
+    <li><strong>Right-click a Smart Gate frame</strong> (any mode): fills it with a gate (<a href="#military">Smart Gates</a>).</li>
+  </ul>
+</section>
+
+<section id="military">
+  <h2>Guards &amp; armies</h2>
+  <h3>Guards</h3>
+  <ul>
+    <li>Make a guard from the villager card (job: Guard, or <em>Recruit as a soldier</em>).</li>
+    <li>Guards carry a sword by level and a shield that blocks a quarter of arrows (half for veterans), wear light armour, and move as fast as any villager. A novice guard beats a single pillager a bit more than half the time, and loses to four.</li>
+    <li>Ten kills make a veteran.</li>
+    <li>Each guard costs <strong>2 coins a day</strong> from the village chests. Unpaid for three days, guards quit.</li>
+  </ul>
+  <h3>Roles</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Role</th><th>Use</th></tr>
+    <tr><td>Swordsman</td><td>Front line.</td></tr>
+    <tr><td>Archer</td><td>A bow, with a bonus from high ground. Put archers on walls and towers you build, with a Hold order.</td></tr>
+    <tr><td>Engineer</td><td>Breaches walls with TNT in a war (a short fuse; counts towards capturing a pole).</td></tr>
+  </table></div>
+  <h3>Giving orders</h3>
+  <ul>
+    <li>Use the Command Staff in Troops mode, or the keys in <a href="#controls">Controls</a> (they work while holding the staff).</li>
+    <li>Orders reach your soldiers within 128 blocks, walls or not. Farther than that, they need a <strong>Command Tent</strong>.</li>
+    <li><strong>Command Tent:</strong> right-click it for a live map of every soldier and villager within 160 blocks (yours, enemy and neutral). Click or drag a box to select, click the map to send them, click an enemy to attack. The sword, bow, TNT and iron-block buttons select every swordsman, archer, engineer or golem; Hold and Clear do what they say.</li>
+    <li>Save selections to groups with <kbd>Shift</kbd> + <kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd> <kbd>V</kbd>; recall them with the key alone.</li>
+  </ul>
+  <h3>Iron golems</h3>
+  <ul>
+    <li>A golem you build in one of your villages joins it. Any other golem standing on your empire's land joins at a click with the Command Staff (Troops mode).</li>
+    <li>Your golems are troops: select them like soldiers (Staff click, <kbd>G</kbd>, groups, a box drag or the iron-block button in the Command Tent) and order them in bulk with your guards: hold, march, patrol between two marks (<kbd>B</kbd> at each end, for custom patrol routes), attack, stand down.</li>
+    <li><strong>Golems never leave your land.</strong> An order that would send them off your claims (or following you) is refused for them, they will not chase enemies past your border, and one that strays comes back.</li>
+    <li>With no orders they patrol their village, attack its enemies and get the Garrison bonus like guards. If the village is lost, its golems go their own way.</li>
+  </ul>
+  <h3>Defences</h3>
+  <ul>
+    <li><strong>Smart Gate:</strong> build a standing rectangle of brick blocks with an iron block at each corner (inside 1–9 wide, 2–9 tall, empty) and right-click the frame with the Command Staff. On <em>high security</em> the gate opens for you, your empire, your allies and your villagers only; on <em>low security</em> it also opens for anyone who is not your enemy. Switch with the <strong>Gates</strong> button on the Map Table's Empire tab. A gate never closes on someone standing in it; breaking the frame brings it down.</li>
+    <li><strong>Garrison:</strong> while all of a village's defenders are offline, its guards have double health and damage and its archers shoot twice as fast.</li>
+  </ul>
+</section>
+
+<section id="territory">
+  <h2>Territory &amp; claims</h2>
+  <ul>
+    <li>Land is claimed in 64×64 regions aligned to a grid, held by a <strong>Banner Pole</strong>.</li>
+    <li>A pole raised in one of your villages claims every region of that village; anywhere else it claims its own region. It needs open sky above its banner.</li>
+    <li>Outsiders cannot build or break on your land (ladders excepted). Enemies may break blocks; in a war they may place them too, and those crumble after 3 minutes.</li>
+    <li>Explosions set off by outsiders spare your claimed blocks.</li>
+    <li>Claims away from your villages cost 1 coin a day each; village land is free. Unpaid claims are neglected and fall faster in war.</li>
+    <li>To move a pole, break it (or its banner): it drops and the land is freed. Raise it again where you want it.</li>
+  </ul>
+  <h3>Your empire's banner</h3>
+  <p>Hold any banner and right-click a Banner Pole your empire holds. It becomes your empire's banner: every pole re-dresses to match (poles in unloaded land when they next load), and the map uses its colour. The banner is not used up. Only rulers can do this.</p>
+  <h3>Seeing borders</h3>
+  <p>Turn on <strong>Village view</strong> from the pause menu (top-left button): claim borders are drawn on the ground in colour (green yours, blue an ally's, red an enemy's), poles get a tall beam, and villagers glow in their job's colour with their job and level.</p>
+</section>
+
+<section id="war">
+  <h2>Diplomacy &amp; war</h2>
+  <h3>Relations</h3>
+  <ul>
+    <li>Empires are <strong>neutral</strong>, <strong>allied</strong> or <strong>enemies</strong>. Use the Map Table's Diplomacy tab or the commands below.</li>
+    <li>Offers (alliance, co-ruler) last ten minutes and arrive as clickable chat links.</li>
+    <li>A <strong>co-ruler</strong> joins your empire: villages, claims and relations merge.</li>
+    <li>Opening another empire's chest in sight of its villagers, or hurting its villagers, makes your empire its enemy (an ally loses the alliance first). Unseen, it only goes in their Audit trail.</li>
+  </ul>
+  <h3>War</h3>
+  <ol class="steps">
+    <li><strong>Declare</strong> at the Map Table or with <code>/imperium war declare &lt;town&gt;</code>.</li>
+    <li>The defender gets <strong>12 real hours</strong> of warning.</li>
+    <li>Then the war runs for <strong>30 minutes of play</strong>, counted only while both sides are online.</li>
+    <li><strong>Capture</strong> a village by holding its Banner Pole: stay within 8 blocks for 5 minutes (twice as long under Garrison, faster on a neglected pole). The village and its land change hands.</li>
+    <li>A war ends when the pole falls, the time runs out, or both sides agree to <code>/imperium war peace</code>.</li>
+  </ol>
+  <div class="tip">Poles are never broken by enemies, only captured. Engineers' charges near a pole speed up the capture.</div>
+  <h3>Illagers</h3>
+  <p>The illager faction sends warbands every 4 hours and takes over a neutral village every 24. Wars against them start at once.</p>
+</section>
+
+<section id="economy">
+  <h2>Coins, trade &amp; couriers</h2>
+  <h3>Gold coins</h3>
+  <ul>
+    <li>The only currency. Players cannot mint them; your smiths do (4 coins per gold ingot in the chests).</li>
+    <li>Coins pay guards' wages and claim upkeep, buy at Trade Posts and the Market Board, and come back from trade missions.</li>
+  </ul>
+  <h3>What things are worth</h3>
+  <p>Every good has a value set by how hard it is to get:</p>
+  <div class="table-wrap"><table>
+    <tr><th>Good</th><th>Value</th></tr>
+    <tr><td>Cobblestone, gravel, sand</td><td>32 for a coin</td></tr>
+    <tr><td>Wheat, carrots, potatoes, beetroot</td><td>8 for a coin</td></tr>
+    <tr><td>Logs, coal, raw copper, wool, cooked food</td><td>about 3–4 for a coin</td></tr>
+    <tr><td>Raw iron</td><td>1 coin</td></tr>
+    <tr><td>Iron ingot</td><td>1.5 coins</td></tr>
+    <tr><td>Book</td><td>2 coins</td></tr>
+    <tr><td>Raw gold</td><td>3 coins</td></tr>
+    <tr><td>Gold ingot, emerald</td><td>4 coins</td></tr>
+    <tr><td>Diamond</td><td>12 coins</td></tr>
+  </table></div>
+  <p>A village pays up to <strong>double</strong> for what it lacks and down to <strong>half</strong> for what it has piles of. Your respect tier then adds or takes off its share.</p>
+  <h3>Trade Post</h3>
+  <ul>
+    <li>Your own stall: nine listings, priced per item or per stack, and nine inbox slots for goods you buy.</li>
+    <li>Other players buy in person; the coins wait in its till until you empty it (sneak-click).</li>
+    <li>Switch between <em>Your stall</em> and <em>Preview as customer</em> to see what buyers see.</li>
+  </ul>
+  <h3>Market Board</h3>
+  <ul>
+    <li>Lists every Trade Post's goods, and every village's surplus beyond the 64 it keeps.</li>
+    <li>Buying sends a <strong>caravan</strong>: it travels at 3 blocks a second, a mule walks the road when a player is near, and it unloads into your nearest Trade Post's inbox. Kill the mule and its goods drop.</li>
+  </ul>
+  <h3>Couriers</h3>
+  <ul>
+    <li>Make one from the villager card (<em>Make courier</em>), then order work from the Storehouse ledger's Couriers tab.</li>
+    <li><strong>Moves:</strong> carry goods from one storage zone to another, once or to keep a zone stocked.</li>
+    <li><strong>Trade missions:</strong> carry your surplus to another village and come back with coins. The far village buys the whole load at its price, out of its own coins as far as they go; the rest comes from outside, so even a poor village pays.</li>
+    <li>Trips longer than 120 blocks are ridden on a horse.</li>
+    <li>Couriers are really on the road when a player is within 40 blocks, and show on the Map Table as a compass. They can be robbed: kill one and his goods or coins drop, and his horse is left behind.</li>
+  </ul>
+  <h3>Contracts</h3>
+  <p><code>/imperium contract offer &lt;town&gt; &lt;item&gt; &lt;count&gt; &lt;coins&gt;</code> sets up a daily caravan paid from the buyer's till. Three missed deliveries end it, with a reputation penalty.</p>
+</section>
+
+<section id="unrest">
+  <h2>Rebellion &amp; unrest</h2>
+  <ol class="steps">
+    <li><strong>A grievance:</strong> two days without enough food, or a quarter of the villagers homeless (in a village of four or more with beds).</li>
+    <li><strong>A warning:</strong> you get 15 real minutes to fix it. Feed them or build beds and they calm down.</li>
+    <li><strong>A speech:</strong> when time is up, the village's leader walks up and tells you to your face, and a countdown starts.</li>
+    <li><strong>Rebellion:</strong> the village throws you off. Your pole comes down, the land is freed, and the village turns hostile to your empire.</li>
+    <li><strong>Uprising:</strong> every grown villager takes up a sword and shield for two minutes and chases you and your co-rulers out (they stop once you have been gone 10 seconds). Couriers and children stay out of it.</li>
+  </ol>
+  <div class="tip">An Emperor's villages never rebel: they grumble, and can only be taken by force.</div>
+</section>
+
+<section id="emperor">
+  <h2>Emperor &amp; the Crown</h2>
+  <ul>
+    <li>Rule <strong>40 villagers</strong> across your villages and your empire is proclaimed an Empire. Each ruler online receives <strong>The Crown</strong>.</li>
+    <li>Only an emperor can wear it. It protects like a diamond helmet, takes helmet enchantments, never breaks, and adds a tenth more damage against mobs no player leads.</li>
+    <li>The real prize: <strong>your villages never rebel</strong>. Unrest only makes them grumble; war is the only way to take them. Villagers' deaths no longer cost reputation.</li>
+  </ul>
+</section>
+
+<section id="recipes">
+  <h2>Recipes</h2>
+  <p>All shaped crafting recipes. The Storehouse appears in every village's church, the Smart Gate is built in the world, coins are minted by smiths, and the Crown is earned.</p>
+  <div class="recipes">
+    <div class="recipe"><h4>Command Staff</h4>
+      <div class="grid"><div class="cell empty"></div><div class="cell empty"></div><div class="cell">Gold ingot</div><div class="cell empty"></div><div class="cell">Stick</div><div class="cell empty"></div><div class="cell">Stick</div><div class="cell empty"></div><div class="cell empty"></div></div>
+      <div class="out">Makes 1</div></div>
+    <div class="recipe"><h4>Banner Pole</h4>
+      <div class="grid"><div class="cell">Any banner</div><div class="cell empty"></div><div class="cell empty"></div><div class="cell">Stick</div><div class="cell empty"></div><div class="cell empty"></div><div class="cell">Stick</div><div class="cell empty"></div><div class="cell empty"></div></div>
+      <div class="out">Makes 1 (a column: banner over two sticks)</div></div>
+    <div class="recipe"><h4>Map Table</h4>
+      <div class="grid"><div class="cell">Paper</div><div class="cell">Compass</div><div class="cell">Paper</div><div class="cell">Planks</div><div class="cell">Planks</div><div class="cell">Planks</div><div class="cell">Planks</div><div class="cell empty"></div><div class="cell">Planks</div></div>
+      <div class="out">Makes 1</div></div>
+    <div class="recipe"><h4>Command Tent</h4>
+      <div class="grid"><div class="cell empty"></div><div class="cell">Stick</div><div class="cell empty"></div><div class="cell">Wool</div><div class="cell">Wool</div><div class="cell">Wool</div><div class="cell">Wool</div><div class="cell empty"></div><div class="cell">Wool</div></div>
+      <div class="out">Makes 1 (any wool)</div></div>
+      <div class="out">Makes 2</div></div>
+    <div class="recipe"><h4>Trade Post</h4>
+      <div class="grid"><div class="cell">Planks</div><div class="cell">Planks</div><div class="cell">Planks</div><div class="cell">Planks</div><div class="cell">Chest</div><div class="cell">Planks</div><div class="cell">Planks</div><div class="cell empty"></div><div class="cell">Planks</div></div>
+      <div class="out">Makes 1</div></div>
+    <div class="recipe"><h4>Market Board</h4>
+      <div class="grid"><div class="cell">Planks</div><div class="cell">Paper</div><div class="cell">Planks</div><div class="cell">Planks</div><div class="cell">Book</div><div class="cell">Planks</div><div class="cell">Planks</div><div class="cell">Planks</div><div class="cell">Planks</div></div>
+      <div class="out">Makes 1</div></div>
+    <div class="recipe"><h4>Smart Gate (built, not crafted)</h4>
+      <p class="out" style="margin:0">A standing rectangle: an iron block at each of the four corners, brick blocks between them, the inside empty (1–9 wide, 2–9 tall). Right-click the frame with the Command Staff.</p></div>
+  </div>
+</section>
+
+<section id="controls">
+  <h2>Controls</h2>
+  <p>All keys can be changed in Options → Controls → Key Binds, under <em>Imperium</em>. Troop keys work while you hold the Command Staff.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Key</th><th>Action</th></tr>
+    <tr><td><kbd>G</kbd></td><td>Select your soldiers in view (<kbd>Shift</kbd>: all nearby)</td></tr>
+    <tr><td><kbd>H</kbd></td><td>Selected soldiers hold position</td></tr>
+    <tr><td><kbd>R</kbd></td><td>Selected soldiers follow you</td></tr>
+    <tr><td><kbd>B</kbd></td><td>Patrol: press at each end of the route</td></tr>
+    <tr><td><kbd>Z</kbd> <kbd>X</kbd> <kbd>C</kbd> <kbd>V</kbd></td><td>Recall troop group 1–4 (<kbd>Shift</kbd>: save the selection to it)</td></tr>
+    <tr><td><kbd>1</kbd> <kbd>2</kbd> <kbd>3</kbd></td><td>In Troops mode: select all swordsmen, archers or engineers in range</td></tr>
+    <tr><td>Right-click</td><td>Villager: open its card. Storehouse: ledger. Map Table: the map. Command Tent: the tent map. Banner Pole: claim info (with a banner in hand: set your empire's banner).</td></tr>
+    <tr><td>Sneak + mouse wheel</td><td>With the Command Staff in hand: switch its mode forward or back.</td></tr>
+    <tr><td>Sneak + right-click</td><td>With the Command Staff: cycle its mode; on a chest or barrel, make it private or the village's again.</td></tr>
+    <tr><td>Map Table</td><td>Scroll: zoom. Drag: pan. Click: select. Tools draw zones.</td></tr>
+  </table></div>
+</section>
+
+<section id="commands">
+  <h2>Commands</h2>
+  <p>All under <code>/imperium</code>. Commands marked <em>op</em> need operator rights.</p>
+  <div class="table-wrap"><table>
+    <tr><th>Command</th><th>What it does</th></tr>
+    <tr><td><code>accept &lt;town&gt;</code></td><td>Accept a village's offer to rule it.</td></tr>
+    <tr><td><code>empire</code></td><td>Your empire's villages, villagers, rulers and reputation.</td></tr>
+    <tr><td><code>church</code></td><td>Build your village's church near you and move the Storehouse and Banner Pole in.</td></tr>
+    <tr><td><code>claims</code></td><td>List your empire's claims.</td></tr>
+    <tr><td><code>ally &lt;player&gt;</code> · <code>ally accept</code> · <code>ally break &lt;empire&gt;</code></td><td>Offer, accept or break an alliance.</td></tr>
+    <tr><td><code>coruler &lt;player&gt;</code> · <code>coruler accept</code></td><td>Invite a player to rule with you, or accept an invitation.</td></tr>
+    <tr><td><code>enemy &lt;empire&gt;</code></td><td>Declare an empire your enemy.</td></tr>
+    <tr><td><code>relations</code></td><td>Your empire's relations.</td></tr>
+    <tr><td><code>audit</code></td><td>Recent activity on your land.</td></tr>
+    <tr><td><code>war declare &lt;town&gt;</code> · <code>war status</code> · <code>war peace</code></td><td>Declare war, check a war, or agree to peace.</td></tr>
+    <tr><td><code>contract offer &lt;town&gt; &lt;item&gt; &lt;count&gt; &lt;coins&gt;</code> · <code>contract list</code> · <code>contract cancel &lt;id&gt;</code></td><td>Daily supply contracts.</td></tr>
+    <tr><td><code>town ...</code></td><td><em>op</em>: list, inspect, create, link, rescan and remove villages.</td></tr>
+    <tr><td><code>coins &lt;n&gt;</code></td><td><em>op</em>: give yourself coins.</td></tr>
+    <tr><td><code>respect set &lt;value&gt;</code></td><td><em>op</em>: set your respect in this village.</td></tr>
+    <tr><td><code>villager ...</code></td><td><em>op</em>: inspect villagers and set jobs.</td></tr>
+    <tr><td><code>showcase</code></td><td><em>op</em>: lay out every vanilla town centre in a row.</td></tr>
+    <tr><td><code>version</code></td><td>The mod's version.</td></tr>
+  </table></div>
+</section>
+
+<section id="config">
+  <h2>Server settings</h2>
+  <p>Set per world in the mod's config (the in-game mod settings screen, or <code>serverconfig</code> in the world folder).</p>
+  <div class="table-wrap"><table>
+    <tr><th>Setting</th><th>Default</th><th>Meaning</th></tr>
+    <tr><td>Max linked containers</td><td>64</td><td>Chests and barrels a village links.</td></tr>
+    <tr><td>Catch-up cap</td><td>3 days</td><td>How much unloaded time a village simulates when you return.</td></tr>
+    <tr><td>War warning</td><td>12 real hours</td><td>Notice before a war starts.</td></tr>
+    <tr><td>War length</td><td>30 play minutes</td><td>Counted while both sides are online.</td></tr>
+    <tr><td>War-time crumble</td><td>180 s</td><td>Enemy-placed blocks crumble after this.</td></tr>
+    <tr><td>Garrison multiplier</td><td>2.0</td><td>Defenders' bonus while all defenders are offline.</td></tr>
+    <tr><td>Villagers for Emperor</td><td>40</td><td>Across all your villages.</td></tr>
+    <tr><td>Crown damage bonus</td><td>10%</td><td>Against mobs no player leads.</td></tr>
+    <tr><td>Guard / veteran shield chance</td><td>25% / 50%</td><td>Arrows blocked.</td></tr>
+    <tr><td>Kills for veteran</td><td>10</td><td></td></tr>
+    <tr><td>Mine shaft depth</td><td>45 layers</td><td>For mines without a resource set.</td></tr>
+    <tr><td>Gallery length</td><td>15 columns</td><td>Also how far strip mining reaches (16 from the shaft).</td></tr>
+    <tr><td>Rebellion warning</td><td>15 real minutes</td><td>Time to fix a grievance.</td></tr>
+    <tr><td>Food deficit before unrest</td><td>2 days</td><td></td></tr>
+    <tr><td>Homeless share before unrest</td><td>25%</td><td></td></tr>
+    <tr><td>Illager warbands / takeovers</td><td>every 4 h / 24 h</td><td></td></tr>
+  </table></div>
+</section>
+
+<section id="tips">
+  <h2>Tips for doing well</h2>
+  <ul>
+    <li><strong>Defend a raid early.</strong> Respect stalls at 75 until you do, and a raid alone is worth +25.</li>
+    <li><strong>Hold your banner when you accept</strong> your first village, or set it afterwards by right-clicking your pole with a banner.</li>
+    <li><strong>Food before everything.</strong> One farm zone with water in the middle and two or three farmers feeds a small village. Pick its crop on the Map Table; carrots and potatoes feed without baking.</li>
+    <li><strong>Beds.</strong> Keep beds ahead of your population or a quarter of them homeless will start unrest, and children only come with free beds.</li>
+    <li><strong>Put gold in the chests and keep a smith.</strong> Smiths are your only source of coins, and guards cost 2 a day each.</li>
+    <li><strong>Strip-mine for what you need.</strong> A mine set to iron or diamonds digs at the right depth and exposes every block of a 35×35 square.</li>
+    <li><strong>Use couriers to sell surplus.</strong> Villages pay double for what they lack: send wheat to a village with no farms, not to one drowning in it.</li>
+    <li><strong>Keep your valuables in private chests.</strong> Villagers will otherwise use, deposit into and count whatever is in a linked chest.</li>
+    <li><strong>Escort couriers on long runs</strong>, or route them away from rivals: a dead courier drops everything.</li>
+    <li><strong>Build a Command Tent</strong> near any fight; without it, orders only reach soldiers you can see within 128 blocks.</li>
+    <li><strong>Mix your army.</strong> Archers on high ground (with a Hold order) behind swordsmen; one guard alone loses to a handful of pillagers.</li>
+    <li><strong>Keep your villagers alive.</strong> Every death costs reputation until you are Emperor: wall your villages and keep guards paid.</li>
+    <li><strong>Aim for 40 villagers.</strong> Emperor status makes your villages rebellion-proof and ends the reputation cost of deaths.</li>
+  </ul>
+</section>
+
+<footer>Age of Craftpires · the Imperium mod for Minecraft 26.3 (NeoForge) · Beta</footer>
+</main>
+</div>
+<button class="theme" id="theme" type="button" aria-label="Switch light or dark">Light / dark</button>
+<script>
+(function () {
+  var root = document.documentElement, key = 'craftpires-theme';
+  try { var saved = localStorage.getItem(key); if (saved) root.setAttribute('data-theme', saved); } catch (e) {}
+  document.getElementById('theme').addEventListener('click', function () {
+    var dark = root.getAttribute('data-theme') ? root.getAttribute('data-theme') === 'dark'
+      : window.matchMedia('(prefers-color-scheme: dark)').matches;
+    var next = dark ? 'light' : 'dark';
+    root.setAttribute('data-theme', next);
+    try { localStorage.setItem(key, next); } catch (e) {}
+  });
+})();
+</script>
+</body>
+</html>
